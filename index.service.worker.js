@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796821227|1085867';
+const CACHE_VERSION = '1796822137|1109894';
 /** @type {string} */
 const CACHE_PREFIX = 'Панда Болл-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
