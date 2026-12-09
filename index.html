@@ -129,12 +129,6 @@ body {
 }
 
 @media (orientation: portrait) {
-	.ios-installed.splash-loading {
-		background: #078bc8 url("splash-mobile.webp") center top / cover no-repeat;
-	}
-	.ios-installed.splash-loading body {
-		background: transparent;
-	}
 	.ios-installed #status {
 		background: transparent;
 		transition: none;
@@ -149,17 +143,8 @@ body {
 		left: 0;
 		width: 100%;
 		height: calc(100% + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
-		min-height: 100lvh;
 		object-fit: cover;
 		object-position: center top;
-		pointer-events: none;
-	}
-	.ios-installed #status::after {
-		content: '';
-		position: absolute;
-		inset: auto 0 0;
-		height: 48px;
-		background: linear-gradient(transparent, #428818);
 		pointer-events: none;
 	}
 	.ios-installed #status-progress {
@@ -192,7 +177,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7567244,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7566908,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -202,7 +187,7 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
 const root = document.documentElement;
 const themeColor = document.getElementById('game-theme-color');
 if (isIOS && (navigator.standalone || installedDisplay.matches)) {
-	root.classList.add('ios-installed', 'splash-loading');
+	root.classList.add('ios-installed');
 	const artwork = document.getElementById('status-art');
 	artwork.src = artwork.dataset.src;
 }
@@ -218,7 +203,6 @@ function updateBackdropEdges() {
 }
 
 window.gameBackdrop = {
-	needsBottomBlend: root.classList.contains('ios-installed'),
 	safeInsetRatio(edge) {
 		const canvas = document.getElementById('canvas');
 		const height = canvas?.getBoundingClientRect().height || window.innerHeight;
@@ -286,7 +270,6 @@ window.gameInstall = {
 			if (root.classList.contains('ios-installed') && matchMedia('(orientation: portrait)').matches) {
 				setTimeout(() => {
 					statusOverlay.remove();
-					root.classList.remove('splash-loading');
 					loadingBackdrop = false;
 					updateBackdropEdges();
 				}, 600);
@@ -296,7 +279,6 @@ window.gameInstall = {
 				statusOverlay.style.opacity = '0';
 				setTimeout(() => {
 					statusOverlay.remove();
-					root.classList.remove('splash-loading');
 					loadingBackdrop = false;
 					updateBackdropEdges();
 				}, 400);
