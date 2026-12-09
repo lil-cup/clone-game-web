@@ -126,10 +126,13 @@ body {
 }
 @media (orientation: portrait) {
 	.ios-installed {
-		background: var(--game-edge-background, url("splash-mobile.webp") center top / cover no-repeat #4e851d);
+		background: url("splash-mobile.webp") center top / cover no-repeat #078bc8;
 	}
 	.ios-installed body {
 		background: transparent;
+	}
+	.ios-installed.game-ready {
+		background-image: none;
 	}
 	.ios-installed #status {
 		background: var(--splash-image) center top / cover no-repeat #4e851d;
@@ -165,7 +168,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7567868,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7566828,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -183,12 +186,18 @@ function updateBackdropEdges() {
 	if (loadingBackdrop || !gameEdgeColors) return;
 	const [top, bottom] = gameEdgeColors;
 	document.getElementById('game-theme-color').content = top;
-	root.style.setProperty('--game-edge-background', `linear-gradient(${top}, ${bottom})`);
-	root.style.backgroundColor = bottom;
+	root.classList.add('game-ready');
+	root.style.backgroundColor = top;
 	document.body.style.backgroundColor = bottom;
 }
 
 window.gameBackdrop = {
+	safeInsetRatio(edge) {
+		const canvas = document.getElementById('canvas');
+		const height = canvas?.getBoundingClientRect().height || window.innerHeight;
+		const inset = parseFloat(getComputedStyle(document.body).getPropertyValue('--safe-' + edge));
+		return Number.isFinite(inset) && height > 0 ? inset / height : 0;
+	},
 	setEdgeColors(top, bottom) {
 		gameEdgeColors = [top, bottom];
 		updateBackdropEdges();
