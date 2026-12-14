@@ -1,9 +1,9 @@
-const BUILD_ID = "cf089985ae3f27aad20ad5b1";
+const BUILD_ID = "4a5be0af77e1b932274db52c";
 const ASSETS = {
-  "index.html": "sha256-RC1vjKK2abOUcNS9uxfi0S/wC3Lf03HLuoOdXFGCMf8=",
+  "index.html": "sha256-lAAyC6qTn63rKNsdWyXwGk1g3hS6EcLkEn4hdLXge6k=",
   "index.js": "sha256-M8lMsxdfMzO4Lio75ejob3eYbwqiBCsWMfY2ek5btro=",
   "index.wasm": "sha256-/HRnnjuX92h4lH/NT74SaMv6YYgYKi4zu8P13Jv6V9A=",
-  "index.pck": "sha256-MsoCPaIV4oUZl7ygSZqcUCK9x/GCoxL7OX6vwoMLPVI=",
+  "index.pck": "sha256-n5tzGGNEyOqrUjACPWSUW+THnGjGUZdfBzLVsNWw6Uw=",
   "index.offline.html": "sha256-sKXUQ+ePWHF62seAuskcFDG/o7gBxB9HB9UH+1rS5H8=",
   "index.audio.worklet.js": "sha256-W0dqnJzmQsDuQlZDbRvDHZw4+GisoPmo4qV8GNLewqM=",
   "index.audio.position.worklet.js": "sha256-vjOYW8cWDWv5ZG8lnNhrJZzWewLMspfuXET4rIQye8g=",
@@ -29,7 +29,7 @@ self.addEventListener('install', event => {
 		const cache = await caches.open(cacheName);
 		// addAll атомарно записывает комплект только после проверки всех ответов.
 		await cache.addAll(Array.from(files, ([url, integrity]) =>
-			new Request(url, { cache: 'no-cache', integrity })));
+			new Request(url + "?v=" + BUILD_ID, { cache: 'no-store', integrity })));
 		await self.skipWaiting();
 	})());
 });
@@ -44,6 +44,10 @@ self.addEventListener('activate', event => {
 	})());
 });
 
+self.addEventListener('message', event => {
+	if (event.data === 'version') event.source?.postMessage({build: BUILD_ID});
+});
+
 self.addEventListener('fetch', event => {
 	if (event.request.method !== 'GET') return;
 	const url = new URL(event.request.url);
@@ -51,6 +55,7 @@ self.addEventListener('fetch', event => {
 	if (url.pathname === root.pathname) url.pathname += 'index.html';
 	url.search = '';
 	if (!files.has(url.href)) return;
+	url.search = '?v=' + BUILD_ID;
 	event.respondWith((async () => {
 		const cache = await caches.open(cacheName);
 		return await cache.match(url.href) || fetch(event.request);
