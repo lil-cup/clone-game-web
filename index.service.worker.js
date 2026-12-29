@@ -1,9 +1,9 @@
-const BUILD_ID = "6b5681194e8ada28b1481a91";
+const BUILD_ID = "8d7f1bea8e3a6c0a74165bc5";
 const ASSETS = {
-  "index.html": "sha256-tapQep3InigrZVZ0+uTqGUzjwQ1kD95FMWGYU5COK5k=",
+  "index.html": "sha256-XsZgg1BQ4G6jJFjt0rde5Yv3NTBeWISyUZaCpMXaX+g=",
   "index.js": "sha256-BjCPXMmszOMAbkP/zKCgLuBWs+DXcKKXPtTSduua+qs=",
   "index.wasm": "sha256-/HRnnjuX92h4lH/NT74SaMv6YYgYKi4zu8P13Jv6V9A=",
-  "index.pck": "sha256-80ybUucGrZ3twntRteiHOrHSSOCUcnxp/9YoNhKdRfA=",
+  "index.pck": "sha256-Bm7K9uEvjCvO4zC/kS9aBmwlc/iak0026n4ubdBDP7c=",
   "index.offline.html": "sha256-sKXUQ+ePWHF62seAuskcFDG/o7gBxB9HB9UH+1rS5H8=",
   "index.audio.worklet.js": "sha256-W0dqnJzmQsDuQlZDbRvDHZw4+GisoPmo4qV8GNLewqM=",
   "index.audio.position.worklet.js": "sha256-vjOYW8cWDWv5ZG8lnNhrJZzWewLMspfuXET4rIQye8g=",
